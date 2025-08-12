@@ -2,7 +2,9 @@ import axios, { AxiosInstance, AxiosResponse, AxiosError } from 'axios';
 import { ApiResponse, ApiError, PaginatedResponse } from '../types';
 
 // Configuration de base pour axios
-const API_BASE_URL = 'http://localhost:8000/api';
+const API_BASE_URL = process.env.NODE_ENV === 'production' 
+  ? 'https://web-production-31bc.up.railway.app/api'  // Backend Railway
+  : 'http://localhost:8000/api';
 
 class ApiService {
   private api: AxiosInstance;
