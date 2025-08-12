@@ -1,0 +1,496 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-colors duration-200;
+  }
+  
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+  
+  .btn-secondary {
+    @apply btn bg-white text-gray-700 border-gray-300 hover:bg-gray-50 focus:ring-primary-500;
+  }
+  
+  .btn-accent {
+    @apply btn bg-accent-500 text-white hover:bg-accent-600 focus:ring-accent-500;
+  }
+  
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+  
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+  
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+  
+  .input {
+    @apply block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm px-3 py-2;
+  }
+  
+  .input-with-icon {
+    @apply pl-10 pr-3 py-2;
+  }
+  
+  .search-field {
+    @apply relative;
+  }
+  
+  .search-label {
+    @apply flex items-center text-sm font-medium text-gray-700 mb-1;
+  }
+  
+  .icon-inside-input {
+    @apply mr-2 text-gray-500;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200;
+  }
+  
+  .card-header {
+    @apply px-6 py-4 border-b border-gray-200;
+  }
+  
+  .card-body {
+    @apply px-6 py-4;
+  }
+  
+  .card-footer {
+    @apply px-6 py-4 border-t border-gray-200 bg-gray-50;
+  }
+  
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800;
+  }
+  
+  .badge-secondary {
+    @apply badge bg-gray-100 text-gray-800;
+  }
+  
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+  
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+  
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+  
+  .star-rating {
+    @apply flex items-center space-x-1;
+  }
+  
+  .star {
+    @apply text-yellow-400;
+  }
+  
+  .star-empty {
+    @apply text-gray-300;
+  }
+  
+  .hero-section {
+    @apply relative bg-gradient-to-r from-primary-600 to-primary-800 text-white;
+  }
+  
+  .hero-overlay {
+    @apply absolute inset-0 bg-black bg-opacity-50;
+  }
+  
+  .search-box {
+    @apply bg-white rounded-lg shadow-lg p-6;
+  }
+  
+  .property-card {
+    @apply card hover:shadow-lg transition-shadow duration-300 cursor-pointer;
+  }
+  
+  .property-image {
+    @apply w-full h-48 object-cover rounded-t-lg;
+  }
+  
+  .price-tag {
+    @apply text-2xl font-bold text-primary-600;
+  }
+  
+  .location-tag {
+    @apply text-sm text-gray-600 flex items-center space-x-1;
+  }
+  
+  .amenity-tag {
+    @apply inline-flex items-center px-2 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-700;
+  }
+  
+  .loading-spinner {
+    @apply animate-spin rounded-full h-8 w-8 border-b-2 border-primary-600;
+  }
+  
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+  
+  .modal-content {
+    @apply bg-white rounded-lg shadow-xl max-w-md w-full mx-4;
+  }
+  
+  .sidebar {
+    @apply fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300;
+  }
+  
+  .sidebar-closed {
+    @apply -translate-x-full;
+  }
+  
+  .sidebar-open {
+    @apply translate-x-0;
+  }
+  
+  .mobile-menu {
+    @apply fixed inset-0 z-50 bg-black bg-opacity-50;
+  }
+  
+  .mobile-menu-content {
+    @apply fixed inset-y-0 right-0 z-50 w-64 bg-white shadow-lg;
+  }
+  
+  .nav-link {
+    @apply block px-4 py-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50 rounded-md transition-colors duration-200;
+  }
+  
+  .nav-link-active {
+    @apply nav-link text-primary-600 bg-primary-50;
+  }
+  
+  .breadcrumb {
+    @apply flex items-center space-x-2 text-sm text-gray-600;
+  }
+  
+  .breadcrumb-item {
+    @apply hover:text-primary-600 transition-colors duration-200;
+  }
+  
+  .breadcrumb-separator {
+    @apply text-gray-400;
+  }
+  
+  .pagination {
+    @apply flex items-center justify-center space-x-1;
+  }
+  
+  .pagination-item {
+    @apply px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 hover:bg-gray-50 rounded-md;
+  }
+  
+  .pagination-active {
+    @apply pagination-item bg-primary-600 text-white border-primary-600;
+  }
+  
+  .pagination-disabled {
+    @apply pagination-item text-gray-400 cursor-not-allowed;
+  }
+  
+  .filter-section {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4;
+  }
+  
+  .filter-title {
+    @apply text-lg font-medium text-gray-900 mb-4;
+  }
+  
+  .filter-group {
+    @apply space-y-3;
+  }
+  
+  .filter-label {
+    @apply block text-sm font-medium text-gray-700;
+  }
+  
+  .filter-checkbox {
+    @apply h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded;
+  }
+  
+  .filter-range {
+    @apply w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer;
+  }
+  
+  .calendar {
+    @apply bg-white rounded-lg shadow-lg border border-gray-200;
+  }
+  
+  .calendar-header {
+    @apply flex items-center justify-between px-4 py-2 border-b border-gray-200;
+  }
+  
+  .calendar-grid {
+    @apply grid grid-cols-7 gap-1 p-2;
+  }
+  
+  .calendar-day {
+    @apply w-8 h-8 flex items-center justify-center text-sm font-medium rounded-md hover:bg-gray-100 cursor-pointer;
+  }
+  
+  .calendar-day-selected {
+    @apply calendar-day bg-primary-600 text-white;
+  }
+  
+  .calendar-day-disabled {
+    @apply calendar-day text-gray-400 cursor-not-allowed;
+  }
+  
+  .review-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-4;
+  }
+  
+  .review-header {
+    @apply flex items-center space-x-3 mb-3;
+  }
+  
+  .review-avatar {
+    @apply w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center;
+  }
+  
+  .review-author {
+    @apply text-sm font-medium text-gray-900;
+  }
+  
+  .review-date {
+    @apply text-xs text-gray-500;
+  }
+  
+  .review-content {
+    @apply text-sm text-gray-700;
+  }
+  
+  .map-container {
+    @apply w-full h-64 rounded-lg overflow-hidden;
+  }
+  
+  .gallery-grid {
+    @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2;
+  }
+  
+  .gallery-item {
+    @apply relative aspect-square overflow-hidden rounded-lg cursor-pointer;
+  }
+  
+  .gallery-image {
+    @apply w-full h-full object-cover transition-transform duration-300 hover:scale-105;
+  }
+  
+  .gallery-overlay {
+    @apply absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-30 transition-all duration-300;
+  }
+  
+  .stats-card {
+    @apply bg-white rounded-lg shadow-sm border border-gray-200 p-6;
+  }
+  
+  .stats-number {
+    @apply text-3xl font-bold text-gray-900;
+  }
+  
+  .stats-label {
+    @apply text-sm font-medium text-gray-600;
+  }
+  
+  .stats-change {
+    @apply text-sm font-medium;
+  }
+  
+  .stats-change-positive {
+    @apply stats-change text-green-600;
+  }
+  
+  .stats-change-negative {
+    @apply stats-change text-red-600;
+  }
+  
+  .chart-container {
+    @apply w-full h-64;
+  }
+  
+  .table {
+    @apply min-w-full divide-y divide-gray-200;
+  }
+  
+  .table-header {
+    @apply bg-gray-50;
+  }
+  
+  .table-header-cell {
+    @apply px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider;
+  }
+  
+  .table-body {
+    @apply bg-white divide-y divide-gray-200;
+  }
+  
+  .table-row {
+    @apply hover:bg-gray-50;
+  }
+  
+  .table-cell {
+    @apply px-6 py-4 whitespace-nowrap text-sm text-gray-900;
+  }
+  
+  .status-indicator {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  
+  .status-pending {
+    @apply status-indicator bg-yellow-100 text-yellow-800;
+  }
+  
+  .status-confirmed {
+    @apply status-indicator bg-green-100 text-green-800;
+  }
+  
+  .status-cancelled {
+    @apply status-indicator bg-red-100 text-red-800;
+  }
+  
+  .status-completed {
+    @apply status-indicator bg-blue-100 text-blue-800;
+  }
+  
+  .notification {
+    @apply fixed top-4 right-4 z-50 max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto ring-1 ring-black ring-opacity-5 overflow-hidden;
+  }
+  
+  .notification-success {
+    @apply notification border-l-4 border-green-400;
+  }
+  
+  .notification-error {
+    @apply notification border-l-4 border-red-400;
+  }
+  
+  .notification-warning {
+    @apply notification border-l-4 border-yellow-400;
+  }
+  
+  .notification-info {
+    @apply notification border-l-4 border-blue-400;
+  }
+  
+  .tooltip {
+    @apply absolute z-10 px-2 py-1 text-xs font-medium text-white bg-gray-900 rounded shadow-sm opacity-0 pointer-events-none transition-opacity duration-200;
+  }
+  
+  .tooltip-show {
+    @apply tooltip opacity-100;
+  }
+  
+  .dropdown {
+    @apply absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50;
+  }
+  
+  .dropdown-item {
+    @apply block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 cursor-pointer;
+  }
+  
+  .tabs {
+    @apply border-b border-gray-200;
+  }
+  
+  .tab-list {
+    @apply flex space-x-8;
+  }
+  
+  .tab {
+    @apply py-2 px-1 border-b-2 font-medium text-sm cursor-pointer;
+  }
+  
+  .tab-inactive {
+    @apply tab border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300;
+  }
+  
+  .tab-active {
+    @apply tab border-primary-500 text-primary-600;
+  }
+  
+  .tab-panel {
+    @apply mt-6;
+  }
+  
+  .accordion {
+    @apply border border-gray-200 rounded-lg;
+  }
+  
+  .accordion-item {
+    @apply border-b border-gray-200;
+  }
+  
+  .accordion-header {
+    @apply flex items-center justify-between w-full px-4 py-3 text-left text-sm font-medium text-gray-900 hover:bg-gray-50 cursor-pointer;
+  }
+  
+  .accordion-content {
+    @apply px-4 py-3 text-sm text-gray-700 bg-gray-50;
+  }
+  
+  .progress-bar {
+    @apply w-full bg-gray-200 rounded-full h-2;
+  }
+  
+  .progress-fill {
+    @apply bg-primary-600 h-2 rounded-full transition-all duration-300;
+  }
+  
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded;
+  }
+  
+  .skeleton-text {
+    @apply skeleton h-4;
+  }
+  
+  .skeleton-avatar {
+    @apply skeleton w-10 h-10 rounded-full;
+  }
+  
+  .skeleton-card {
+    @apply skeleton w-full h-48 rounded-lg;
+  }
+  
+  .dark-mode {
+    @apply bg-gray-900 text-white;
+  }
+  
+  .dark-mode .card {
+    @apply bg-gray-800 border-gray-700;
+  }
+  
+  .dark-mode .input {
+    @apply bg-gray-800 border-gray-600 text-white;
+  }
+  
+  .dark-mode .btn-secondary {
+    @apply bg-gray-800 text-gray-200 border-gray-600 hover:bg-gray-700;
+  }
+}
